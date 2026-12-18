@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff5a1f">
+<title>myFollowin</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icono-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Versión web para iPhone (ADR 0032): al añadirla a la pantalla de inicio se abre a pantalla completa -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="myFollowin">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <button type="button" class="hBtn" id="close" aria-label="Cerrar sin guardar" hidden>✕</button>
+    <h1 id="hTitle">Estadísticas</h1>
+    <button type="submit" form="form" class="hBtn hSave" id="save" aria-label="Guardar registro" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>
+    </button>
+    <!-- Recordatorios (ADR 0031): rellena si hay alguno activado -->
+    <button type="button" class="hBtn hBell" id="bell" aria-label="Recordatorios" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Formulario de registro (pantalla completa, se abre con + o ✎) -->
+  <section id="v-nuevo" hidden>
+    <form id="form" novalidate>
+      <label><span id="fDateTxt">Fecha</span><input id="fDate" type="date" required></label>
+
+      <!-- Solo al planificar (ADR 0033) -->
+      <div class="planCampos" id="planCampos" hidden>
+        <label>Hora<input id="pHora" type="time"></label>
+        <fieldset class="pDias" id="pDias">
+          <legend>Repetir cada semana (opcional)</legend>
+        </fieldset>
+        <p class="hint">Te avisaremos 5 minutos antes. Todos los campos de abajo son opcionales: al tocar el aviso se abre un registro nuevo con lo que pongas.</p>
+      </div>
+
+      <fieldset class="types" id="types">
+        <legend>¿Qué has entrenado?</legend>
+      </fieldset>
+
+      <div id="fields"></div>
+
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit" class="primary" id="saveAbajo">Guardar registro</button>
+    </form>
+  </section>
+
+  <!-- Lista de registros -->
+  <section id="v-lista" hidden>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <!-- Estadísticas (ADR 0018), pantalla inicial (ADR 0025) -->
+  <section id="v-estad">
+    <div class="seg apartado" id="apartado" role="group" aria-label="Apartado">
+      <button type="button" data-a="general" aria-pressed="true">General</button>
+      <button type="button" data-a="fuerza" aria-pressed="false">Fuerza</button>
+      <button type="button" data-a="cardio" aria-pressed="false">Cardio</button>
+      <button type="button" data-a="otros" aria-pressed="false">Otros</button>
+    </div>
+    <div class="seg" id="periodo" role="group" aria-label="Periodo">
+      <button type="button" data-p="semana" aria-pressed="false">Semana</button>
+      <button type="button" data-p="mes" aria-pressed="true">Mes</button>
+      <button type="button" data-p="anio" aria-pressed="false">Año</button>
+      <button type="button" data-p="todo" aria-pressed="false">Todo</button>
+    </div>
+    <div class="pnav">
+      <button type="button" id="pPrev" aria-label="Periodo anterior">‹</button>
+      <b id="pTexto" aria-live="polite"></b>
+      <button type="button" id="pNext" aria-label="Periodo siguiente">›</button>
+    </div>
+    <p class="empty" id="estVacio" hidden>Aún no hay entrenamientos para hacer estadísticas. Pulsa + para apuntar el primero.</p>
+    <div id="estDatos">
+      <div class="bloque" data-a="general">
+        <h2 class="hSec">Constancia</h2>
+        <div class="tiles" id="tConst"></div>
+        <h3 class="hGraf" id="hDias"></h3>
+        <div class="chart" id="gDias"></div>
+        <div id="calBloque">
+          <h3 class="hGraf">Días entrenados</h3>
+          <div class="cal" id="cal"></div>
+          <div class="leyenda"><span><i class="lgSi"></i>Entrenado</span><span><i class="lgNo"></i>Descanso</span><span><i class="lgPlan"></i>Planificado</span></div>
+        </div>
+        <h3 class="hGraf">Sesiones por tipo</h3>
+        <div class="hbars" id="gTipos"></div>
+      </div>
+      <!-- Fuerza: Barras + Gimnasio (ADR 0028) -->
+      <div class="bloque" data-a="fuerza" hidden>
+        <h2 class="hSec"><i class="t-barras"></i><i class="t-gimnasio"></i>Fuerza</h2>
+        <div class="tiles" id="tFuerza"></div>
+        <h3 class="hGraf" id="hVol"></h3>
+        <div class="chart" id="gVol"></div>
+        <div class="leyenda"><span><i class="t-barras"></i>Barras</span><span><i class="t-gimnasio"></i>Gimnasio</span></div>
+        <h3 class="hGraf" id="hKg"></h3>
+        <div class="chart" id="gKg"></div>
+        <h3 class="hGraf">Volumen por ejercicio</h3>
+        <div class="hbars" id="gEj"></div>
+        <p class="nota">Barras en reps (series × repeticiones; en Relojito, el total). Gimnasio en kg (peso × series × repeticiones); sin peso, en reps.</p>
+        <h3 class="hGraf">Progreso de peso</h3>
+        <label class="selEj">Ejercicio de gimnasio<select id="selEj"></select></label>
+        <div class="chart" id="gProg"></div>
+      </div>
+      <div class="bloque" data-a="cardio" hidden>
+        <h2 class="hSec"><i class="t-correr"></i>Cardio</h2>
+        <div class="tiles" id="tRun"></div>
+        <h3 class="hGraf" id="hKm"></h3>
+        <div class="chart" id="gKm"></div>
+        <h3 class="hGraf">Kilómetros por tipo</h3>
+        <div class="hbars cardioH" id="gMod"></div>
+        <h3 class="hGraf">Ritmo de cada carrera de Running (min/km, más arriba es más rápido)</h3>
+        <div class="chart" id="gRitmo"></div>
+        <div id="avisoRun"></div>
+      </div>
+      <div class="bloque" data-a="otros" hidden>
+        <h2 class="hSec"><i class="t-otros"></i>Otros</h2>
+        <div class="tiles" id="tOtros"></div>
+        <h3 class="hGraf" id="hOtros"></h3>
+        <div class="chart" id="gOtros"></div>
+        <h3 class="hGraf">Sesiones por actividad</h3>
+        <div class="hbars otrosH" id="gOtrosAct"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estiramientos: calendario de días con estiramientos y su lista (ADR 0022) -->
+  <section id="v-stretch" hidden>
+    <div class="pnav">
+      <button type="button" id="sPrev" aria-label="Mes anterior">‹</button>
+      <b id="sTexto" aria-live="polite"></b>
+      <button type="button" id="sNext" aria-label="Mes siguiente">›</button>
+    </div>
+    <div class="cal stretchCal" id="sCal"></div>
+    <div class="leyenda"><span><i class="lgStretch"></i>Con estiramientos</span><span><i class="lgNo"></i>Sin estiramientos</span></div>
+    <ul class="list" id="sList"></ul>
+  </section>
+
+  <!-- Ajustes -->
+  <section id="v-ajustes" hidden>
+    <div class="card">
+      <h2>Aplicación</h2>
+      <p class="verNum" id="ver"></p>
+      <p class="verEstado" id="verEstado"></p>
+      <button type="button" class="secondary" id="buscarUpd">Buscar actualización</button>
+    </div>
+    <div class="card">
+      <h2>Datos</h2>
+      <p class="verEstado">Exportar copia todos tus registros al portapapeles en formato JSON, para pegarlos donde quieras. Importar añade registros desde un archivo .json con ese formato, sin borrar nada de lo que ya tienes.</p>
+      <button type="button" class="secondary" id="exportar">Exportar registros</button>
+      <button type="button" class="secondary" id="importar">Importar registros</button>
+      <input type="file" id="fImport" hidden>
+    </div>
+  </section>
+
+  <!-- Recordatorios (ADR 0031): se abre con la campana de la cabecera -->
+  <section id="v-recordatorios" hidden>
+    <p class="recAviso" id="recAviso" role="alert" hidden></p>
+    <!-- Entrenamientos planificados (ADR 0033) -->
+    <div class="card rec">
+      <h2>Entrenamientos planificados</h2>
+      <p class="verEstado">Te avisa 5 minutos antes («¡A CORREH!» si es Running). Desaparecen al registrarlos.</p>
+      <ul class="list planList" id="planList"></ul>
+      <button type="button" class="secondary" id="planAdd">+ Planificar entrenamiento</button>
+    </div>
+    <div class="card rec">
+      <label class="recFila"><span><b>Registrar entrenamiento</b><small>Por la noche, si ese día aún no has apuntado nada.</small></span><input type="checkbox" class="switch" id="rec-noche"></label>
+      <label class="recHora">Hora<input type="time" id="rec-noche-hora"></label>
+    </div>
+    <div class="card rec">
+      <label class="recFila"><span><b>Estirar</b><small>A la hora que elijas, si ese día aún no has estirado.</small></span><input type="checkbox" class="switch" id="rec-estirar"></label>
+      <label class="recHora">Hora<input type="time" id="rec-estirar-hora"></label>
+    </div>
+    <p class="nota">Los avisos llegan aunque la app esté cerrada, pero pueden retrasarse unos minutos. Si no te llegan, quita a myFollowin del ahorro de batería en los ajustes de Android.</p>
+  </section>
+</main>
+
+<nav class="bottom" id="nav" aria-label="Menú">
+  <button type="button" data-view="lista">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+    <span>Registros</span><b class="pendientes" id="pendientes" hidden></b>
+  </button>
+  <button type="button" data-view="estad" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    <span>Estadísticas</span>
+  </button>
+  <button type="button" class="add" id="add" aria-label="Nuevo registro">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <button type="button" data-view="stretch">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M4 21l4-6 4 1 3-5 5-2M12 16l-1-5 4 0"/></svg>
+    <span>Estiramientos</span><b class="pendientes" id="sPendientes" hidden></b>
+  </button>
+  <button type="button" data-view="ajustes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    <span>Ajustes</span><i class="badge" id="badge" hidden></i>
+  </button>
+</nav>
+
+<div class="upd" id="upd" role="dialog" aria-labelledby="updMsg" hidden>
+  <p id="updMsg"></p>
+  <div class="updBtns">
+    <button type="button" class="secondary" id="updNo">Más tarde</button>
+    <button type="button" class="primary" id="updYes">Actualizar ahora</button>
+  </div>
+</div>
+
+<div class="upd" id="imp" role="dialog" aria-labelledby="impMsg" hidden>
+  <p id="impMsg"></p>
+  <div class="updBtns">
+    <button type="button" class="secondary" id="impNo">Cancelar</button>
+    <button type="button" class="primary" id="impYes">Importar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="version.js"></script>
+<script src="updater.js"></script>
+<script src="app.js"></script>
+<script src="recordatorios.js"></script>
+<script src="planificados.js"></script>
+<script src="estadisticas.js"></script>
+</body>
+</html>

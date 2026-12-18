@@ -1,0 +1,195 @@
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#14161c,#f2f3f5);--mut:light-dark(#5f6673,#a2a8b3);
+--card:light-dark(#f4f5f7,#1a1d23);--line:light-dark(#e3e5e9,#2a2e36);
+--hot:#ff5a1f;--acc:#ffd23f;
+--c-general:var(--hot);--c-barras:light-dark(#1f7ae0,#3b93f0);--c-correr:light-dark(#c8336e,#e8598a);--c-gimnasio:light-dark(#c26a00,#e8901f);--c-otros:#7a5cff;--c-fuerza:var(--c-barras);
+--grid:light-dark(#e9ebef,#262a31);
+--avisoBg:light-dark(#fff6d6,#3a3214);--avisoLinea:light-dark(#e0b100,#c99a00);--avisoTx:light-dark(#6b5200,#f3d36b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{background:var(--hot);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;position:sticky;top:0;z-index:2}
+.top{display:flex;align-items:center;gap:8px;min-height:40px}
+h1{font-size:20px;margin:0;font-weight:700;flex:1}
+.hBtn{border:0;background:none;color:#fff;width:40px;height:40px;margin-left:-8px;border-radius:50%;font-size:20px;flex:none}
+.hSave{margin:0 -8px 0 0;display:grid;place-items:center}
+.hSave svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+main{padding-top:16px;padding-bottom:32px}
+body.conMenu main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+/* Menú inferior */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:2;display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr;align-items:center;background:var(--bg);border-top:1px solid var(--line);padding:4px 8px env(safe-area-inset-bottom)}
+.bottom button{border:0;background:none;color:var(--mut);display:grid;justify-items:center;gap:2px;min-height:60px;padding:6px 0;font-size:11px;font-weight:600;position:relative}
+.bottom svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bottom button[aria-current=page]{color:var(--hot)}
+.bottom .add{width:64px;height:64px;min-height:0;border-radius:50%;background:var(--hot);color:#fff;place-content:center;margin:-28px 8px 0;box-shadow:0 4px 14px rgba(255,90,31,.45)}
+.bottom .add svg{width:32px;height:32px;stroke-width:2.6}
+.pendientes{position:absolute;top:2px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e02424;color:#fff;font-size:11px;font-weight:700;line-height:16px;text-align:center;border:2px solid var(--bg)}
+.badge{position:absolute;top:6px;left:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:var(--hot);border:2px solid var(--bg)}
+/* Ajustes */
+.card{background:var(--card);border-radius:14px;padding:16px;display:grid;gap:8px}
+.card h2{font-size:16px}
+.card p{margin:0}
+.card+.card{margin-top:12px}
+.verNum{font-weight:600}
+.verEstado{color:var(--mut);font-size:14px}
+.verEstado:empty{display:none}
+.card .secondary{margin-top:4px;background:var(--bg)}
+form{display:grid;gap:16px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
+input,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px;font-size:16px;color:var(--ink);width:100%}
+textarea{resize:vertical}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;margin-bottom:8px}
+.types{display:grid;gap:8px}
+.type{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);font-size:16px;font-weight:600}
+.type input{position:absolute;opacity:0;width:1px;height:1px}
+.type:has(input:checked){border-color:var(--hot)}
+.type:has(input:focus-visible){outline:3px solid var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#bxList:empty{display:none}
+.hint{margin:0 0 8px;color:var(--mut);font-size:14px}
+.pace{margin:8px 0 0;color:var(--mut)}
+.pace b{color:var(--ink);font-size:20px}
+.err{color:#d93025;margin:0;min-height:1.2em;font-weight:500}
+.primary{border:0;background:var(--hot);color:#fff;border-radius:14px;min-height:52px;font-weight:700;font-size:17px}
+.dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.t-barras{background:var(--c-barras)}.t-gimnasio{background:var(--c-gimnasio)}.t-correr{background:var(--c-correr)}.t-estiramientos{background:#16a37f}.t-otros{background:var(--c-otros)}
+/* Círculos de Registros, Estiramientos y formulario: solo 3 colores (ADR 0029) */
+.dot.t-barras,.dot.t-gimnasio{background:var(--c-fuerza)}.dot.t-correr{background:var(--c-correr)}.dot.t-estiramientos,.dot.t-otros{background:var(--c-otros)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:12px 8px 12px 12px}
+.tx{flex:1;display:grid;min-width:0}
+.tx b{font-size:16px}
+.tx small{color:var(--mut);font-size:14px}
+.tx .date{font-size:12px}
+.tx .resumen{display:flex;gap:6px;min-width:0}
+.tx .resumen span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .resumen em{font-style:normal;font-weight:600;flex:none}
+.edit,.del,.copy{border:0;background:none;color:var(--mut);width:38px;height:44px;border-radius:50%;font-size:18px;flex:none}
+.empty{color:var(--mut);text-align:center;padding:32px 8px}
+.toast{position:fixed;z-index:4;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;transition:.2s;pointer-events:none;font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+body.conMenu .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+.secondary{border:1px solid var(--line);background:none;border-radius:14px;min-height:48px;font-weight:600}
+h2{margin:0;font-size:22px}
+.ejs{display:grid;gap:12px}
+.ej{background:var(--card);border-radius:14px;padding:10px 12px 12px}
+.ej>b{display:block;margin-bottom:6px}
+.ej input{background:var(--bg)}
+[hidden]{display:none!important}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:616px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:3}
+body.conMenu .upd{bottom:calc(92px + env(safe-area-inset-bottom))}
+.upd p{margin:0 0 12px}
+.updBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.upd[hidden]{display:none}
+.estHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.estDel{border:0;background:none;color:var(--mut);width:40px;height:40px;border-radius:50%;font-size:16px}
+.est{display:grid;gap:10px}
+.est textarea{background:var(--bg)}
+.modo{display:flex;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink);min-height:40px}
+.chip input{width:auto;min-height:0;accent-color:var(--hot)}
+.tiempo{display:grid;gap:4px}
+.tLabel{font-size:14px;color:var(--mut);font-weight:500}
+.tCasillas{display:flex;align-items:center;gap:6px}
+.tCasillas input{flex:1;text-align:center}
+.tCasillas span{color:var(--mut);font-weight:700}
+.est .tCasillas input{background:var(--bg)}
+.ej .reloj{margin-top:10px;width:max-content}
+.chip.reloj:has(input:checked){border-color:var(--hot);color:var(--hot);font-weight:600}
+.cReps.auto{border-color:var(--hot)}
+.ej .mult{margin-top:8px;flex-wrap:wrap;gap:6px}
+.ej .mult .chip{padding:6px 9px;gap:4px}
+.ej .mult .chip:has(input:checked){border-color:var(--hot);color:var(--hot);font-weight:600}
+/* Registros con información insuficiente (ADR 0018 y 0020) */
+.item.incompleto{background:var(--avisoBg);box-shadow:inset 0 0 0 2px var(--avisoLinea)}
+.tx small.falta{color:var(--avisoTx);font-weight:600}
+/* Estadísticas (ADR 0018) */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;min-height:40px;font-weight:600;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--hot);color:#fff}
+.pnav{display:flex;align-items:center;justify-content:space-between;margin:10px 0 18px}
+.pnav b{font-size:17px}
+.pnav button{border:0;background:var(--card);width:44px;height:44px;border-radius:50%;font-size:18px}
+.pnav button:disabled{opacity:.35;cursor:default}
+.bloque{margin-bottom:28px}
+.hSec{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.hSec i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.hGraf{font-size:14px;margin:16px 0 6px;color:var(--mut);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--card);border-radius:14px;padding:10px 12px}
+.tile b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}
+.tile small{color:var(--mut);font-size:12px;display:block}
+.chart{background:var(--card);border-radius:14px;padding:10px 6px 4px;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.chart .gl{stroke:var(--grid);stroke-width:1}
+.chart .base{stroke:var(--line);stroke-width:1}
+.chart .hit{fill:transparent}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 8px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);z-index:1}
+.sinDatos{color:var(--mut);font-size:14px;padding:20px 8px;text-align:center;margin:0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--card);border-radius:14px;padding:10px}
+.cal span{font-size:11px;color:var(--mut);text-align:center}
+.cal div{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--mut);background:var(--bg)}
+.cal div.si{background:var(--c-general);color:#fff;font-weight:700}
+.cal div.hoy{outline:2px solid var(--ink);outline-offset:-2px}
+.cal div.fut{opacity:.4}
+.leyenda{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:6px;padding-left:4px}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.lgSi{background:var(--c-general)}.lgNo{background:var(--bg);border:1px solid var(--line)}
+.hbars{display:grid;gap:8px;background:var(--card);border-radius:14px;padding:12px}
+.hb{display:grid;grid-template-columns:96px 1fr 52px;align-items:center;gap:8px;font-size:14px}
+.hb .tr{height:14px}
+.hb .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--c-barras)}
+.hb b{text-align:right;font-variant-numeric:tabular-nums}
+.nota{color:var(--mut);font-size:12px;margin:6px 0 0 4px}
+.aviso{display:flex;gap:10px;align-items:flex-start;background:var(--avisoBg);border:1px solid var(--avisoLinea);color:var(--avisoTx);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+/* Estiramientos (ADR 0022) */
+.stretchCal{margin-bottom:6px}
+.stretchCal div.si{background:#16a37f}
+.lgStretch{background:#16a37f}
+#v-stretch .leyenda{margin-bottom:16px}
+/* Cardio: km por tipo (ADR 0027) */
+.cardioH .hb{grid-template-columns:96px 1fr 72px}
+.cardioH .hb .tr i{background:var(--c-correr)}
+#fModalidad{margin-bottom:12px;flex-wrap:wrap}
+#bxList{margin-top:12px}
+#bxAdd{margin-top:12px;width:100%}
+#gymAdd{width:100%}
+/* Apartados de Estadísticas (ADR 0028) */
+.seg.apartado{margin-bottom:10px}
+.hSec i+i{margin-left:-4px}
+.hb .tr i.t-barras{background:var(--c-barras)}.hb .tr i.t-gimnasio{background:var(--c-gimnasio)}.hb .tr i.t-correr{background:var(--c-correr)}.hb .tr i.t-otros{background:var(--c-otros)}
+.leyenda i.t-barras,.leyenda i.t-gimnasio{border-radius:3px}
+.selEj{margin-bottom:8px}
+.selEj select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font:inherit;color:var(--ink);width:100%}
+#gEj .hb{grid-template-columns:96px 1fr 76px}
+/* Recordatorios (ADR 0031) */
+.hBell{margin:0 -8px 0 0;display:grid;place-items:center}
+.hBell svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hBell.on svg path:first-child{fill:currentColor}
+.hBell[aria-pressed=true]{background:rgba(255,255,255,.2)}
+.recFila{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:16px}
+.recFila span{flex:1;display:grid;gap:2px}
+.recFila small{color:var(--mut);font-size:13px;font-weight:400}
+.recHora input{background:var(--bg)}
+.switch{appearance:none;-webkit-appearance:none;width:52px;min-height:0;height:32px;padding:0;border-radius:999px;background:var(--line);border:0;position:relative;flex:none;transition:background .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.switch:checked{background:var(--hot)}
+.switch:checked::after{transform:translateX(20px)}
+.switch:disabled{opacity:.5}
+.recAviso{background:var(--avisoBg);border:1px solid var(--avisoLinea);color:var(--avisoTx);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+/* Entrenamientos planificados (ADR 0033) */
+.planList .item{background:var(--bg)}
+.planCampos{display:grid;gap:10px}
+.pDias{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.pDias legend{color:var(--mut);font-size:14px;margin-bottom:6px;padding:0}
+.pDias .chip{padding:6px 11px;gap:0;position:relative}
+.pDias .chip input{position:absolute;opacity:0;pointer-events:none}
+.pDias .chip:has(input:checked){border-color:var(--hot);background:var(--hot);color:#fff;font-weight:700}
+.cal div.plan{opacity:1;box-shadow:inset 0 0 0 2px var(--hot);color:var(--hot);font-weight:700}
+.lgPlan{background:var(--bg);box-shadow:inset 0 0 0 2px var(--hot)}
